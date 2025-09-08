@@ -2,6 +2,8 @@ import { useState } from "react";
 import API from "../api";
 import { useNavigate } from "react-router-dom";
 
+import ThreeBackground from "../components/ThreeBackground.jsx";
+
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const navigate = useNavigate();
@@ -17,11 +19,10 @@ export default function Login() {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-6 rounded shadow w-80"
-      >
+    <div className="flex justify-center items-center h-screen relative">
+      <ThreeBackground />
+
+      <form className="bg-white bg-opacity-80 p-6 rounded shadow w-80 relative z-10" onSubmit={handleSubmit}>
         <h2 className="text-xl mb-4">Login</h2>
         <input
           name="email"
