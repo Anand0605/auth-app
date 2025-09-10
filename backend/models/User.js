@@ -4,7 +4,8 @@ const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true }
+    password: { type: String }, // Normal signup ke liye (Google users ke liye empty hoga)
+    googleId: { type: String }, // Google OAuth users ke liye
   },
   { timestamps: true }
 );

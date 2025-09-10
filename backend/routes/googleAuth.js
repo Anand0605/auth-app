@@ -12,11 +12,13 @@ router.get(
 // Callback after Google login
 router.get(
   "/google/callback",
-  passport.authenticate("google", { failureRedirect: "/login" }),
+  passport.authenticate("google", { failureRedirect: "/register" }),
   (req, res) => {
     // Send JWT or redirect with token
     const token = req.user.token;
-    res.redirect(`http://localhost:5173/login?token=${token}`);
+
+    // ✅ Redirect to frontend Register page to capture JWT
+    res.redirect(`http://localhost:3000/dashboard?token=${token}`);
   }
 );
 
