@@ -6,7 +6,7 @@ import passport from "passport";
 import session from "express-session";
 
 import authRoutes from "./routes/authRoutes.js";
-import googleAuthRoutes from "./routes/googleAuth.js"; // <-- add this
+// import googleAuthRoutes from "./routes/googleAuth.js"; // <-- add this
 import "./config/passport.js"; // <-- ensure passport config is loaded
 
 dotenv.config();
@@ -31,7 +31,7 @@ app.use(passport.session());
 
 // Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/auth", googleAuthRoutes);
+// app.use("/api/auth", googleAuthRoutes);
 
 // Health check
 app.get("/", (req, res) => {
