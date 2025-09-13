@@ -147,8 +147,8 @@ export const resetPassword = async (req, res) => {
     await user.save();
 
     res.json({ message: "Password reset successful, please login" });
-  } catch (err) {
-    res.status(500).json({ message: "Server Error", error: err.message });
+  // } catch (err) {
+  //   res.status(500).json({ message: "Server Error", error: err.message });
   }
 };
 
