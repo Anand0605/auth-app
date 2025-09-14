@@ -113,9 +113,9 @@ export const forgotPassword = async (req, res) => {
     await sendEmail(user.email, "Password Reset Request", message);
 
     res.json({ message: "Password reset link sent to email" });
-  } catch (err) {
-    res.status(500).json({ message: "Server Error", error: err.message });
-  }
+  // } catch (err) {
+  //   res.status(500).json({ message: "Server Error", error: err.message });
+  // }
 };
 
 // =====================
